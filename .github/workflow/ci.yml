@@ -1,0 +1,15 @@
+name: spring-ci-stage
+
+on:
+  workflow_dispatch:
+  push:
+    branches : main
+
+
+jobs:
+  package_check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: package
+        run: mvn clean package
