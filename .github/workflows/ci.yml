@@ -12,4 +12,6 @@ jobs:
 
     steps:
       - name: package
-        run: mvn clean package
+        run: |
+            pwd
+            mvn clean package
