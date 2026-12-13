@@ -13,5 +13,4 @@ jobs:
     steps:
       - name: date and time
         run: |
-          echo " "$date", "$time" "
-
+          date
