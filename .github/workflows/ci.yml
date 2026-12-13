@@ -1,17 +1,24 @@
-name: spring-ci-stage
+name : spring-test
 
 on:
   workflow_dispatch:
-  push:
-    branches : [ main ]
 
 
 jobs:
-  package_check:
-    runs-on: ubuntu-latest
 
+  load_test:
+    runs-on: ubuntu-latest
+    outputs:
+      image_tag: ${{steps.abc.foo}}
     steps:
-      - name: package
+      - id: abc
         run: |
-            pwd
-            mvn clean package
+          foo="hi"
+          echo ${foo} >> "$GITHUB_OUTPUT"
+          echo "Hello world"
+
+      - id: ghf
+        run: |
+          echo "&{foo}"
+          echo "${{ steps.abc.outputs.foo }}"
+          
